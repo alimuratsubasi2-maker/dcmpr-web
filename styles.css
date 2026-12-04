@@ -390,3 +390,17 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 .phone { height: 196px; overflow: hidden; } .t-app .vis, .t-web .vis, .t-auto .vis { height: 54%; }
 
 .link.soon { opacity: .55; border-style: dashed; cursor: default; } .link.soon:hover { transform: none; background: var(--glass); border-color: var(--line); } .link.soon b { color: var(--muted); }
+
+/* --- çerez bildirimi --- */
+.cookie { position: fixed; left: 20px; bottom: 20px; z-index: 130; width: min(440px, calc(100% - 40px)); padding: 22px; border-radius: 22px; background: rgba(14,12,8,.92); border: 1px solid rgba(227,179,65,.35); backdrop-filter: blur(18px); box-shadow: 0 30px 80px -20px rgba(0,0,0,.85); display: grid; gap: 14px; }
+.cookie[hidden], .ck-prefs[hidden] { display: none; }
+.cookie h2 { font-size: 19px; letter-spacing: -0.01em; }
+.cookie p { font-size: 13.5px; color: #C4BDAC; line-height: 1.55; } .cookie a { color: var(--orange); }
+.ck-prefs { display: grid; gap: 8px; }
+.ck-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line); cursor: pointer; }
+.ck-row b { display: block; font-size: 14px; font-weight: 600; color: var(--text); } .ck-row small { font-size: 12px; color: var(--muted); }
+.ck-row input { width: 20px; height: 20px; accent-color: var(--blue); flex: none; }
+.ck-btns { display: flex; flex-wrap: wrap; gap: 8px; } .ck-btns .btn { flex: 1 1 auto; padding: 10px 14px; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; } .linkbtn:hover { color: #fff; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.doc table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 15px; } .doc th, .doc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; } .doc th { color: var(--text); font-weight: 600; } .doc td { color: #C4BDAC; }

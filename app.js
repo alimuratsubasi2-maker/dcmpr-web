@@ -251,31 +251,20 @@
 
   /* ---------- Form ---------- */
   var form = $('#iletisim-formu'), note = $('#form-note');
+  var ENDPOINT = 'https://formsubmit.co/ajax/dmprofficial@gmail.com';
+  function say(type, text) { note.className = 'form-note show ' + type; note.textContent = text; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var ok = form.ad.value.trim() && /\S+@\S+\.\S+/.test(form.eposta.value) && $('#onay').checked;
-    note.className = 'form-note show ' + (ok ? 'ok' : 'err');
-    if (!ok) { note.textContent = 'Ad soyad, geçerli bir e-posta ve gizlilik onayı gerekli.'; return; }
-    /* Yayına alırken: formu bir form servisine veya kendi sunucunuza bağlayın. */
-    note.textContent = 'Talebiniz alındı. En kısa sürede size dönüş yapacağız.';
-    form.reset();
-  });
-
-  /* ---------- Çalışmalar: sekmeler ve videolar ---------- */
-  $$('.work-tabs button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      $$('.work-tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-      $$('.panel').forEach(function (p) { p.hidden = p.id !== b.getAttribute('aria-controls'); });
-    });
-  });
-  $$('.vid').forEach(function (box) {
-    var v = $('video', box);
-    box.addEventListener('click', function () {
-      $$('.vid video').forEach(function (o) { if (o !== v) { o.pause(); o.parentNode.classList.remove('playing'); o.controls = false; } });
-      if (v.paused) { v.play().catch(function () {}); v.controls = true; box.classList.add('playing'); }
-      else { v.pause(); box.classList.remove('playing'); }
-    });
-    v.addEventListener('ended', function () { box.classList.remove('playing'); v.controls = false; v.currentTime = 0; });
+    if (!ok) { say('err', 'Ad soyad, geçerli bir e-posta ve gizlilik onayı gerekli.'); return; }
+    if (form._honey.value) { return; }
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Gönderiliyor...';
+    var data = { 'Ad soyad': form.ad.value.trim(), 'Firma': form.firma.value.trim(), 'E-posta': form.eposta.value.trim(), 'Telefon': form.telefon.value.trim(), 'Hizmet': form.hizmet.value, 'Bütçe': form.butce.value, 'Mesaj': form.mesaj.value.trim(), _subject: 'DCMPR sitesinden yeni görüşme talebi', _template: 'table', _replyto: form.eposta.value.trim() };
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (b) { if (!r.ok || String(b.success) === 'false') throw new Error('send'); }); })
+      .then(function () { say('ok', 'Talebiniz alındı. En kısa sürede size dönüş yapacağız.'); form.reset(); })
+      .catch(function () { say('err', 'Gönderilemedi. Lütfen dmprofficial@gmail.com adresine yazın.'); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Görüşme Talebi Gönder'; });
   });
 
   /* Failsafe: hiçbir içerik gizli kalmasın */
