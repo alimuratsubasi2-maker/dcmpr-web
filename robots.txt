@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alimuratsubasi2-maker.github.io/dcmpr-web/sitemap.xml

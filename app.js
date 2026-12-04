@@ -123,51 +123,22 @@
     }).observe($('.hero'));
   }
 
-  /* ---------- Hero dashboard (live demo data) ---------- */
-  var N = 26, series = [], total = 0, orders = 0, spend = 0;
-  var revEl = $('#rev'), roasEl = $('#k-roas'), ordEl = $('#k-ord'), cpaEl = $('#k-cpa');
-  var line = $('#stroke'), area = $('#area'), endDot = $('#end');
-  var chans = ['Instagram', 'Facebook', 'Google Arama', 'Performance Max'];
-  var seed = 0.38;
-  for (var i = 0; i < N; i++) { seed += (Math.random() - 0.3) * 0.07; series.push(Math.max(0.1, seed)); }
-  total = 118400; orders = 94; spend = 31200;
+  /* ---------- Hero showreel ---------- */
+  var reelVids = $$('.reel3d video');
+  if (reduce) { reelVids.forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); }); }
+  else if ('IntersectionObserver' in window) {
+        var heroIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { reelVids.forEach(function (v) { if (e.isIntersecting) { v.play().catch(function () {}); } else { v.pause(); } }); });
+    }, { threshold: 0.15 });
+    heroIO.observe($('.hero'));
+  }
 
-  function draw() {
-    var min = Math.min.apply(null, series), max = Math.max.apply(null, series);
-    var pts = series.map(function (v, i) {
-      return [i * (460 / (N - 1)), 135 - ((v - min) / (max - min || 1)) * 115];
-    });
-    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
-    line.setAttribute('d', d);
-    area.setAttribute('d', d + ' L460 150 L0 150 Z');
-    var l = pts[pts.length - 1];
-    endDot.setAttribute('cx', l[0]); endDot.setAttribute('cy', l[1]);
-  }
-  function show() {
-    revEl.textContent = fmt(total);
-    roasEl.textContent = (total / spend).toFixed(1).replace('.', ',') + 'x';
-    ordEl.textContent = orders;
-    cpaEl.textContent = fmt(spend / orders);
-  }
-  function tick() {
-    var amount = 400 + Math.round(Math.random() * 1800);
-    total += amount; orders += 1; spend += 90 + Math.round(Math.random() * 120);
-    series.push(series[series.length - 1] + 0.03 + Math.random() * 0.05 - 0.02); series.shift();
-    draw(); show();
-    $('#toast-t').textContent = 'Yeni sipariş · ' + fmt(amount);
-    $('#toast-s').textContent = chans[Math.floor(Math.random() * chans.length)] + ' · az önce';
-  }
-  draw(); show();
-  if (!reduce) {
-    // açılışta sayaç animasyonu
-    var start = null, from = { t: 0, o: 0 };
-    (function count(ts) {
-      start = start || ts; var p = Math.min(1, (ts - start) / 1500), e = 1 - Math.pow(1 - p, 3);
-      revEl.textContent = fmt(total * e); ordEl.textContent = Math.round(orders * e);
-      if (p < 1) requestAnimationFrame(count); else show();
-    })(performance.now());
-    setInterval(tick, 3200);
-  }
+  /* ---------- Mobil menü ---------- */
+  var burger = $('#burger'), mnav = $('#mnav');
+  function toggleMenu(open) { burger.setAttribute('aria-expanded', open ? 'true' : 'false'); mnav.hidden = !open; }
+  burger.addEventListener('click', function () { toggleMenu(mnav.hidden); });
+  mnav.addEventListener('click', function (e) { if (e.target.tagName === 'A') toggleMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleMenu(false); });
 
   /* ---------- Google typed query ---------- */
   var typed = $('#typed'), queries = ['yakınımdaki en iyi kuaför', 'online ayakkabı satın al', 'ofis temizlik hizmeti', 'diş beyazlatma fiyatları'];

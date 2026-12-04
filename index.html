@@ -7,17 +7,26 @@
 <meta name="description" content="DCMPR; reklam videosu çekimi, sosyal medya yönetimi, özel web siteleri, istek üzerine uygulama, otomasyon ve Meta-Google reklam yönetimi hizmetlerini tek çatıda sunar.">
 <meta name="theme-color" content="#070707">
 <link rel="icon" type="image/png" href="media/favicon.png">
-<meta property="og:image" content="media/logo.png">
+<link rel="canonical" href="https://alimuratsubasi2-maker.github.io/dcmpr-web/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="DCMPR">
+<meta property="og:title" content="DCMPR | Reklam, Prodüksiyon, Marka">
+<meta property="og:description" content="Reklam videosu, sosyal medya yönetimi, özel web sitesi, uygulama ve otomasyon. Markanızı birlikte büyütelim.">
+<meta property="og:url" content="https://alimuratsubasi2-maker.github.io/dcmpr-web/">
+<meta property="og:image" content="https://alimuratsubasi2-maker.github.io/dcmpr-web/media/logo.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"DCMPR","description":"Reklam, prodüksiyon ve marka ajansı: reklam videosu, sosyal medya yönetimi, web sitesi, uygulama, otomasyon ve reklam yönetimi","areaServed":"TR","serviceType":["Reklam videosu çekimi","Sosyal medya yönetimi","Web sitesi tasarımı","Uygulama geliştirme","İş süreçleri otomasyonu","Meta ve Google reklam yönetimi"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"DCMPR","description":"Reklam, prodüksiyon ve marka ajansı: reklam videosu, sosyal medya yönetimi, web sitesi, uygulama, otomasyon ve reklam yönetimi","url":"https://alimuratsubasi2-maker.github.io/dcmpr-web/","logo":"https://alimuratsubasi2-maker.github.io/dcmpr-web/media/logo.png","email":"dcmprofficial@gmail.com","telephone":"+905514880242","sameAs":["https://www.instagram.com/dcm.pr/"],"areaServed":"TR","serviceType":["Reklam videosu çekimi","Sosyal medya yönetimi","Web sitesi tasarımı","Uygulama geliştirme","İş süreçleri otomasyonu","Meta ve Google reklam yönetimi"]}
 </script>
 </head>
 <body>
+<a class="skip" href="#top">İçeriğe geç</a>
 <div id="progress"></div>
 <div id="cursor-glow" aria-hidden="true"></div>
 
@@ -34,7 +43,11 @@
       </ul>
     </nav>
     <a class="btn btn-grad btn-sm magnet" href="#iletisim">Ücretsiz Görüşme</a>
+    <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
   </header>
+  <nav class="mnav" id="mnav" aria-label="Mobil menü" hidden>
+    <a href="#hizmetler">Hizmetler</a><a href="#calismalar">Çalışmalar</a><a href="#surec">Süreç</a><a href="#ekip">Ekip</a><a href="#sss">SSS</a><a class="btn btn-grad" href="#iletisim">Ücretsiz Görüşme</a>
+  </nav>
 </div>
 
 <main id="top">
@@ -68,31 +81,14 @@
     </div>
 
     <div class="stage rv" style="--d:.4s">
-      <div class="dash3d" id="tilt">
-        <div class="dash">
-          <div class="dash-top"><span>Müşteri paneli · örnek</span><span class="live"><span class="dot"></span>Canlı</span></div>
-          <div class="rev" id="rev">₺0</div>
-          <div class="rev-sub">▲ Bugünkü reklam geliri</div>
-          <svg class="line" id="chart" viewBox="0 0 460 150" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C46A" stop-opacity=".45"/><stop offset="1" stop-color="#E9C46A" stop-opacity="0"/></linearGradient>
-              <linearGradient id="gL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6DE9E"/><stop offset=".6" stop-color="#E3B341"/><stop offset="1" stop-color="#F6DE9E"/></linearGradient>
-            </defs>
-            <g stroke="rgba(255,255,255,.07)"><line x1="0" y1="37" x2="460" y2="37"/><line x1="0" y1="75" x2="460" y2="75"/><line x1="0" y1="113" x2="460" y2="113"/></g>
-            <path id="area" fill="url(#gA)"/>
-            <path id="stroke" fill="none" stroke="url(#gL)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle id="end" r="6" fill="#fff" stroke="#F6DE9E" stroke-width="3"/>
-          </svg>
-          <div class="kpi-row">
-            <div class="kpi"><small>ROAS</small><b id="k-roas">0x</b></div>
-            <div class="kpi"><small>Sipariş</small><b id="k-ord">0</b></div>
-            <div class="kpi"><small>Sipariş maliyeti</small><b id="k-cpa">₺0</b></div>
-          </div>
-          <span class="demo-tag">Demo veri, gerçek müşteri sonucu değildir</span>
-        </div>
-        <div class="float f1"><span class="ic" id="toast-ic">₺</span><div><b id="toast-t">Yeni sipariş</b><small id="toast-s">Instagram · az önce</small></div></div>
-        <div class="float f2"><span class="ic" style="background:rgba(227,179,65,.18);color:#F0D48A">▶</span><div><b>Yeni reklam videosu</b><small>Reels olarak yayında</small></div></div>
-        <div class="float f3"><span class="ic" style="background:rgba(52,211,153,.16);color:#34D399">W</span><div><b>WhatsApp asistanı</b><small>Randevu oluşturuldu</small></div></div>
+      <div class="reel3d" id="tilt">
+        <div class="ph p1"><video muted loop playsinline autoplay preload="metadata" poster="media/web.jpg" src="media/web.mp4" aria-label="DCMPR web sitesi reklam videosu"></video></div>
+        <div class="ph p3"><video muted loop playsinline autoplay preload="metadata" poster="media/otomasyon.jpg" src="media/otomasyon.mp4" aria-label="DCMPR otomasyon reklam videosu"></video></div>
+        <div class="ph p2"><video muted loop playsinline autoplay preload="metadata" poster="media/kafe.jpg" src="media/kafe.mp4" aria-label="DCMPR hikâyeli reklam videosu"></video></div>
+        <div class="float f1"><span class="ic" style="background:rgba(227,179,65,.18);color:#F0D48A">▶</span><div><b>Reklam videosu</b><small>Çekim ve kurgu</small></div></div>
+        <div class="float f2"><span class="ic" style="background:rgba(227,179,65,.18);color:#F0D48A">&lt;/&gt;</span><div><b>Web ve uygulama</b><small>İşletmeye özel</small></div></div>
+        <div class="float f3"><span class="ic" style="background:rgba(52,211,153,.16);color:#34D399">W</span><div><b>Otomasyon</b><small>WhatsApp ve e-posta</small></div></div>
+        <span class="demo-tag">DCMPR'nin kendi tanıtım videoları · kurgu hikâyelerdir</span>
       </div>
     </div>
   </div>
@@ -438,6 +434,7 @@
         <p>Reklam · Prodüksiyon · Marka. Reklam videosu, sosyal medya, web sitesi, uygulama ve otomasyon.</p>
       </div>
       <div><h4>Sayfalar</h4><ul><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#calismalar">Çalışmalar</a></li><li><a href="#ekip">Ekip</a></li><li><a href="#hesapla">Reklam simülatörü</a></li><li><a href="#iletisim">İletişim</a></li></ul></div>
+      <div><h4>Takip edin</h4><ul><li><a href="https://www.instagram.com/dcm.pr/" target="_blank" rel="noopener">Instagram @dcm.pr</a></li><li><a href="https://wa.me/905514880242" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
       <div><h4>Yasal</h4><ul><li><a href="gizlilik-politikasi.html">Gizlilik Politikası</a></li><li><a href="kullanim-kosullari.html">Kullanım Koşulları</a></li><li><a href="cerez-politikasi.html">Çerez Politikası</a></li><li><button type="button" class="linkbtn" data-cookie-open>Çerez tercihleri</button></li></ul></div>
     </div>
     <div class="word" aria-hidden="true">DCMPR</div>
@@ -448,6 +445,7 @@
   </div>
 </footer>
 
+<a class="wa" href="https://wa.me/905514880242?text=Merhaba%2C%20DCMPR%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.4.1.2.1.8-.1 1.5z"/></svg><span>WhatsApp'tan yazın</span></a>
 <script src="app.js"></script>
 <script src="consent.js"></script>
 </body>
