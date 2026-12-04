@@ -230,4 +230,21 @@
 
   /* Failsafe: hiçbir içerik gizli kalmasın */
   setTimeout(function () { rvs.forEach(function (el) { el.classList.add('in'); }); }, 4000);
+
+  /* ---------- Çalışmalar: sekmeler ve videolar ---------- */
+  $$('.work-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.work-tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      $$('.panel').forEach(function (p) { p.hidden = p.id !== b.getAttribute('aria-controls'); });
+    });
+  });
+  $$('.vid').forEach(function (box) {
+    var v = $('video', box);
+    box.addEventListener('click', function () {
+      $$('.vid video').forEach(function (o) { if (o !== v) { o.pause(); o.parentNode.classList.remove('playing'); o.controls = false; } });
+      if (v.paused) { v.play().catch(function () {}); v.controls = true; box.classList.add('playing'); }
+      else { v.pause(); box.classList.remove('playing'); }
+    });
+    v.addEventListener('ended', function () { box.classList.remove('playing'); v.controls = false; v.currentTime = 0; });
+  });
 })();

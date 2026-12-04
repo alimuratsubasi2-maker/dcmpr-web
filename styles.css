@@ -442,3 +442,19 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 .hero-logo .f1 { left: 0; top: 16%; } .hero-logo .f2 { right: 0; top: 8%; } .hero-logo .f3 { right: 4%; bottom: 14%; }
 @media (max-width: 1000px) { .hero-logo { height: 500px; } }
 @media (max-width: 720px) { .hero-logo { height: 380px; } .big-logo { width: 260px; } .halo { width: 340px; height: 340px; } .orbit { width: 320px; } .orbit.o2 { width: 360px; } }
+
+/* animasyon bölümü */
+.anim-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
+.anim-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; font: 800 28px var(--font-display); letter-spacing: .02em; }
+.anim-brand img { width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(227,179,65,.55), 0 0 40px rgba(227,179,65,.25); }
+.anim-copy h2 { font-size: clamp(32px, 4vw, 54px); font-weight: 800; }
+.anim-lead { font-size: 21px; color: #F1EBDD; margin-top: 18px; line-height: 1.45; }
+.anim-copy p:not(.anim-lead) { color: var(--muted); font-size: 17px; margin-top: 14px; }
+.anim-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+.anim-tags span { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(227,179,65,.35); background: rgba(227,179,65,.08); font-size: 13.5px; color: #F6DE9E; }
+.vids-3 { grid-template-columns: repeat(3, 1fr); }
+.vids-1 { grid-template-columns: repeat(4, 1fr); }
+.vids-1 .vid { grid-column: 1; }
+.anim .note { margin-top: 22px; }
+@media (max-width: 1000px) { .anim-grid { grid-template-columns: 1fr; gap: 36px; } .vids-3 { grid-template-columns: repeat(3, 1fr); } .vids-1 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) { .vids-3 { grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .vids-3 .play { transform: scale(.7); } }
