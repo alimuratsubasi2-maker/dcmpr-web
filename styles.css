@@ -458,3 +458,23 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 .anim .note { margin-top: 22px; }
 @media (max-width: 1000px) { .anim-grid { grid-template-columns: 1fr; gap: 36px; } .vids-3 { grid-template-columns: repeat(3, 1fr); } .vids-1 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 720px) { .vids-3 { grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .vids-3 .play { transform: scale(.7); } }
+
+/* --- mobil düzeltmeleri --- */
+@media (max-width: 720px) {
+  .t-video, .t-social, .t-web, .t-app, .t-auto, .t-ads { min-height: 470px; }
+  .t-ads .vis { height: 250px; }
+  .tile { padding: 26px 24px; }
+  .tile .num { bottom: 26px; }
+  .vids-3 .cap { padding: 30px 8px 10px; }
+  .vids-3 .cap b { font-size: 12px; line-height: 1.2; }
+  .vids-3 .cap small { display: none; }
+  .vids-3 .play { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+  .vids-3 .play svg { width: 16px; height: 16px; }
+  .vids .cap b { font-size: 14px; }
+  .vids .cap { padding: 40px 12px 12px; }
+  .cookie { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 14px; border-radius: 18px; }
+  .cookie h2 { font-size: 16px; }
+  .cookie p { font-size: 12px; line-height: 1.45; }
+  .cookie .btn, .cookie button { padding: 10px 14px; font-size: 13.5px; }
+  .wa span { display: none; }
+}
