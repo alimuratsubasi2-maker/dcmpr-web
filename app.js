@@ -123,16 +123,6 @@
     }).observe($('.hero'));
   }
 
-  /* ---------- Hero showreel ---------- */
-  var reelVids = $$('.reel3d video');
-  if (reduce) { reelVids.forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); }); }
-  else if ('IntersectionObserver' in window) {
-        var heroIO = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { reelVids.forEach(function (v) { if (e.isIntersecting) { v.play().catch(function () {}); } else { v.pause(); } }); });
-    }, { threshold: 0.15 });
-    heroIO.observe($('.hero'));
-  }
-
   /* ---------- Mobil menü ---------- */
   var burger = $('#burger'), mnav = $('#mnav');
   function toggleMenu(open) { burger.setAttribute('aria-expanded', open ? 'true' : 'false'); mnav.hidden = !open; }
