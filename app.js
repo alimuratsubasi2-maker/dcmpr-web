@@ -251,7 +251,7 @@
 
   /* ---------- Form ---------- */
   var form = $('#iletisim-formu'), note = $('#form-note');
-  var ENDPOINT = 'https://formsubmit.co/ajax/dmprofficial@gmail.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/dcmprofficial@gmail.com';
   function say(type, text) { note.className = 'form-note show ' + type; note.textContent = text; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -263,7 +263,7 @@
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (b) { if (!r.ok || String(b.success) === 'false') throw new Error('send'); }); })
       .then(function () { say('ok', 'Talebiniz alındı. En kısa sürede size dönüş yapacağız.'); form.reset(); })
-      .catch(function () { say('err', 'Gönderilemedi. Lütfen dmprofficial@gmail.com adresine yazın.'); })
+      .catch(function () { say('err', 'Gönderilemedi. Lütfen dcmprofficial@gmail.com adresine yazın.'); })
       .then(function () { btn.disabled = false; btn.textContent = 'Görüşme Talebi Gönder'; });
   });
 
